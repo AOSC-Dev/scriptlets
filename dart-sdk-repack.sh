@@ -16,8 +16,8 @@ echo "DART_VERSION=${DART_VERSION}"
 
 echo "Cloning depot_tools ..."
 git clone ${DEPOT_TOOLS_REPO} "depot_tools" --depth=1
-PATH="${PATH}:${PWD}/depot_tools"
-DEPOT_TOOLS_UPDATE=0
+PATH="${PWD}/depot_tools:${PATH}"
+export DEPOT_TOOLS_UPDATE=0
 
 echo "Generating .gclient config file ..."
 echo "
@@ -68,7 +68,6 @@ tar -cvf dart-sdk-${DART_VERSION}.tar \
     --exclude=".build-id" \
     --exclude-backups \
     --exclude-caches-all \
-    --exclude-vcs \
     dart-sdk-${DART_VERSION}
 zstd --auto-threads=logical --ultra --long -22 -T0 -vv \
     dart-sdk-${DART_VERSION}.tar \
